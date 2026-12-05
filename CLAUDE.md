@@ -28,6 +28,25 @@ Read this whole file before doing anything. It holds every decision made so far.
    (credits) — do NOT join AWS Organizations / Control Tower (it cancels free credits).
 5. Small, reviewable commits. Every change through Git with a clear message.
 
+## Standing rules for every task (set by owner, Dec 5, 2026)
+
+1. **Finish every task the same way:** run the tests → commit → push to GitHub (`origin main`) →
+   update the "Status" section at the bottom of this file. GitHub and the computer must always match.
+2. **Report in Bangla, three things:** (a) what you built, (b) how he can run/check it himself, in
+   simple steps, (c) what the next step is.
+3. **Tenant-isolation test from day one:** an automated test that proves one shop's data never reaches
+   another shop. It runs in CI on every push; if it fails, nothing is merged or pushed on top of it until fixed.
+4. **New packages need a reason first:** before adding any package/library, tell him why it is needed.
+   Only well-known, actively maintained packages; no unknown or abandoned ones.
+5. **Dependabot** security alerts are kept on for the GitHub repo (owner enables it in repo settings);
+   act on its alerts.
+6. **Note per phase/task:** after each phase (or notable task), add a short note in `docs/notes/`
+   (`YYYY-MM-DD-topic.md`): what was built and why, so anyone can understand it later.
+
+Repo: GitHub `ekjog/ekjog` (private), cloned at `D:\Soft\Own Apps\Project Ekjog\ekjog`. The sibling
+`Files/` folder is the owner's original copy — never modify it. Recovery codes, PDFs, `LOGO/` and `.env`
+files never go into the repo (see `.gitignore`).
+
 ## Product (what Ekjog will be)
 
 Four platforms on one core (one account, one database, one login):
@@ -81,13 +100,21 @@ payment, built for moderators, Bangla AI (speak/paste chat → order), start wit
   backups (30 days), staging before production, error monitoring.
 - Roles: owner, manager, moderator, packer, cashier (see Phase 0 spec for the permission table).
 
-## Phase 0 status
+## Status (update after every task)
 
-- Spec written (link above); waiting for owner's answers on: OTP channel (SMS recommended),
-  can managers see profit (default off), 2-step for other roles, SMS gateway account.
+Last updated: 2026-12-05
+
+- Done: repo cloned locally; `.gitignore` added; `plan.md` and `phase-0-spec.md` moved to `docs/`;
+  standing rules added to this file. Notes in `docs/notes/`.
+- Phase 0 spec (`docs/phase-0-spec.md`): still waiting for owner's answers on OTP channel (SMS
+  recommended), can managers see profit (default off), 2-step for other roles, SMS gateway account;
+  and his "approved" on the spec.
+- Repo skeleton plan (Laravel 13 + React/TS + Docker + tests + GitHub CI) proposed; waiting for "approved".
+  No app code yet. Nothing deployed until AWS is ready and he approves.
 - GitHub account: created. AWS account: sign-up in progress (phone verification issue).
-- No code yet. First task in this session: set up the repository skeleton (Laravel + React + Docker,
-  README, CI with tests) locally/in repo — nothing deployed until AWS is ready and he approves.
+- Dependabot: steps given to owner; not yet confirmed enabled.
+- Note: CI cannot hard-block merges on a private repo on GitHub Free (branch protection needs a paid
+  plan); until then, a red tenant-isolation test means stop and fix before pushing anything else.
 
 ## Reference only (do not copy code)
 
